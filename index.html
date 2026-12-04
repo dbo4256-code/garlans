@@ -106,6 +106,39 @@ input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid
 #toast.on{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 18px 40px}
 footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;font-size:1rem}
+
+/* Анімації: реагують на дії людини; один плавний вихід карток при завантаженні */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fadein{from{opacity:.15}to{opacity:1}}
+@keyframes pop{40%{transform:scale(1.4)}100%{transform:scale(1)}}
+.fade{animation:fadein .3s ease}
+.item{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.ph img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.th button{transition:border-color .2s,opacity .2s,transform .2s}
+.btn,.cartbtn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background-color .25s}
+@media (hover:hover){
+  .item:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 14px 32px rgba(0,0,0,.4)}
+  .item:hover .ph img{transform:scale(1.05)}
+  .th button:hover{opacity:1;transform:translateY(-2px)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--red2)}
+  .cartbtn:hover{transform:translateY(-2px)}
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.btn.added{background:#1f9d55;box-shadow:0 4px 0 #14703c}
+.cnt.pop{animation:pop .35s ease}
+.bk{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.bk.open{opacity:1;visibility:visible;transition:opacity .3s}
+.dr{transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.dr.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.lb{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .25s}
+.lb img{transform:scale(.96);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lb.open img{transform:none}
+details[open] p{animation:fadein .3s ease}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -144,8 +177,8 @@ footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;
   <a href="https://t.me/yesyesyesnonono1" target="_blank" rel="noopener">Зв’язатися з продавцем у Telegram</a>
 </footer>
 
-<div class="bk" id="bk" hidden></div>
-<aside class="dr" id="dr" hidden role="dialog" aria-modal="true" aria-label="Кошик">
+<div class="bk" id="bk"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Кошик">
   <div class="drh"><b>Ваш кошик</b><button class="x" id="drx" type="button" aria-label="Закрити кошик">×</button></div>
   <div id="list"></div>
   <div id="empty" class="empty">Кошик порожній. Додайте гірлянду з каталогу.</div>
@@ -164,7 +197,7 @@ footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;
   <div id="msg" role="status" aria-live="polite"></div>
 </aside>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Перегляд фото">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото">
   <button id="lbx" type="button" aria-label="Закрити">×</button>
   <button id="lbp" type="button" aria-label="Попереднє фото">‹</button>
   <img id="lbi" alt="">
@@ -213,6 +246,9 @@ var PRODUCTS = [
 function escapeHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function $(id){return document.getElementById(id);}
+function fade(e){e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade");}
+function flash(b){b.classList.add("added");b.textContent="Додано ✓";clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("added");b.textContent="До кошика";},1300);}
+var prevCount=null;
 function byId(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}
 
 function rain(id,symbol,count){
@@ -258,14 +294,16 @@ function renderCart(){
     row.appendChild(img);row.appendChild(mid);row.appendChild(end);list.appendChild(row);
   });
   $("cnt").textContent=count||"";$("cnt").dataset.n=count;
+  if(prevCount!==null&&count>prevCount){var c=$("cnt");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");}
+  prevCount=count;
   $("sum").textContent=sum+" грн";
   $("empty").hidden=count>0;$("f").hidden=count===0;
 }
 
 // Каталог
 var grid=$("grid");
-PRODUCTS.forEach(function(p){
-  var card=el("article","item"),ph=el("button","ph");ph.type="button";ph.setAttribute("aria-label","Відкрити фото на весь екран");
+PRODUCTS.forEach(function(p,idx){
+  var card=el("article","item"),ph=el("button","ph");card.style.setProperty("--i",idx);ph.type="button";ph.setAttribute("aria-label","Відкрити фото на весь екран");
   var img=el("img");img.src=p.photos[0];img.alt=p.name;ph.appendChild(img);
   ph.appendChild(el("span","badge","−"+Math.round((p.old-p.price)/p.old*100)+"%"));
   ph.appendChild(el("span","zoom","🔍"));
@@ -273,7 +311,7 @@ PRODUCTS.forEach(function(p){
   p.photos.forEach(function(src,k){
     var b=el("button",k===0?"on":"");b.type="button";b.setAttribute("aria-label","Фото "+(k+1));
     var t=el("img");t.src=src;t.alt="";b.appendChild(t);
-    b.onclick=function(){cur=k;img.src=src;[].forEach.call(th.children,function(x,j){x.classList.toggle("on",j===k);});};
+    b.onclick=function(){cur=k;img.src=src;fade(img);[].forEach.call(th.children,function(x,j){x.classList.toggle("on",j===k);});};
     th.appendChild(b);
   });
   ph.onclick=function(){openLB(p,cur);};
@@ -282,23 +320,23 @@ PRODUCTS.forEach(function(p){
   var chips=el("div","chips");p.chips.forEach(function(c){chips.appendChild(el("span",null,c));});body.appendChild(chips);
   if(p.note)body.appendChild(el("div","note2",p.note));
   var pr=el("div","price");pr.appendChild(el("span","old",p.old+" грн"));pr.appendChild(el("span","new",p.price+" грн"));body.appendChild(pr);
-  var b=el("button","btn","До кошика");b.type="button";b.onclick=function(){addToCart(p.id);};
+  var b=el("button","btn","До кошика");b.type="button";b.onclick=function(){addToCart(p.id);flash(b);};
   body.appendChild(b);
   card.appendChild(ph);card.appendChild(th);card.appendChild(body);grid.appendChild(card);
 });
 
 // Кошик: відкрити/закрити
 var lastFocus;
-function openCart(){lastFocus=document.activeElement;$("bk").hidden=false;$("dr").hidden=false;document.body.classList.add("lock");$("drx").focus();}
-function closeCart(){$("bk").hidden=true;$("dr").hidden=true;document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
+function openCart(){lastFocus=document.activeElement;$("bk").classList.add("open");$("dr").classList.add("open");document.body.classList.add("lock");$("drx").focus();}
+function closeCart(){$("bk").classList.remove("open");$("dr").classList.remove("open");document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
 $("cartbtn").onclick=openCart;$("drx").onclick=closeCart;$("bk").onclick=closeCart;
 
 // Перегляд фото на весь екран
 var lbP=null,lbI=0;
-function lbShow(n){lbI=(n+lbP.photos.length)%lbP.photos.length;$("lbi").src=lbP.photos[lbI];$("lbi").alt=lbP.name;$("lbc").textContent=lbP.name+" · "+(lbI+1)+" / "+lbP.photos.length;}
-function openLB(p,i){lastFocus=document.activeElement;lbP=p;$("lb").hidden=false;document.body.classList.add("lock");
+function lbShow(n){lbI=(n+lbP.photos.length)%lbP.photos.length;$("lbi").src=lbP.photos[lbI];fade($("lbi"));$("lbi").alt=lbP.name;$("lbc").textContent=lbP.name+" · "+(lbI+1)+" / "+lbP.photos.length;}
+function openLB(p,i){lastFocus=document.activeElement;lbP=p;$("lb").classList.add("open");document.body.classList.add("lock");
   var many=p.photos.length>1;$("lbp").hidden=$("lbn").hidden=!many;lbShow(i);$("lbx").focus();}
-function closeLB(){$("lb").hidden=true;if($("dr").hidden)document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
+function closeLB(){$("lb").classList.remove("open");if(!$("dr").classList.contains("open"))document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
 $("lbx").onclick=closeLB;$("lbp").onclick=function(){lbShow(lbI-1);};$("lbn").onclick=function(){lbShow(lbI+1);};
 $("lb").onclick=function(e){if(e.target===$("lb"))closeLB();};
 var x0=null;
@@ -306,8 +344,8 @@ $("lbi").addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{pa
 $("lbi").addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
   if(Math.abs(dx)>40&&lbP.photos.length>1)lbShow(lbI+(dx<0?1:-1));x0=null;});
 document.addEventListener("keydown",function(e){
-  if(!$("lb").hidden){if(e.key==="Escape")closeLB();else if(e.key==="ArrowLeft")lbShow(lbI-1);else if(e.key==="ArrowRight")lbShow(lbI+1);}
-  else if(!$("dr").hidden&&e.key==="Escape")closeCart();
+  if($("lb").classList.contains("open")){if(e.key==="Escape")closeLB();else if(e.key==="ArrowLeft")lbShow(lbI-1);else if(e.key==="ArrowRight")lbShow(lbI+1);}
+  else if($("dr").classList.contains("open")&&e.key==="Escape")closeCart();
 });
 
 // Відправка замовлення в Telegram
