@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новорічні гірлянди — тепле світло для вашого дому</title>
+<meta name="description" content="Гірлянди до Нового року. Оплата при отриманні, доставка Новою поштою та Укрпоштою.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--night:#0b1840;--deep:#122358;--card:#17306b;--gold:#f4c95d;--red:#d62839;--red2:#a81b2b;--text:#eef3ff;--muted:#aebbe0;--ok:#7dffb0;
+  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--text);line-height:1.5;
+  background:radial-gradient(1200px 600px at 50% -10%,#1d3a85 0%,var(--night) 60%) fixed var(--night)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:30}
+body.lock{overflow:hidden}
+h1,h2{font-family:"Philosopher",Georgia,serif;line-height:1.15;margin:0 0 .5em;color:var(--gold);text-align:center}
+h1{font-size:clamp(2rem,6vw,3.1rem)}h2{font-size:clamp(1.5rem,4vw,2rem)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+section{padding:28px 0}
+button{font-family:inherit}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fx i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite}
+#snow i{color:#fff;opacity:.8}#treats i{opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}html{scroll-behavior:auto}}
+main,footer{position:relative;z-index:1}
+.top{position:relative;z-index:1;background:var(--red);color:#fff;text-align:center;font-weight:800;padding:8px 12px;font-size:.95rem}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,24,64,.94);border-bottom:1px solid #2c4690}
+.hd .in{display:flex;align-items:center;gap:16px;max-width:960px;margin:0 auto;padding:10px 18px}
+.logo{font-family:"Philosopher",Georgia,serif;color:var(--gold);font-size:1.3rem;margin-right:auto}
+.hd a{color:var(--text);text-decoration:none;font-weight:600}
+.cartbtn{position:relative;background:var(--card);border:2px solid var(--gold);color:var(--text);border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer}
+.cnt{position:absolute;top:-9px;right:-9px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:.8rem;line-height:22px;text-align:center;padding:0 5px}
+.cnt:empty,.cnt[data-n="0"]{display:none}
+.sub{text-align:center;color:var(--muted);font-size:1.1rem;margin:0 auto;max-width:34em}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,330px));justify-content:center}
+.item{background:var(--deep);border:2px solid #2c4690;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:#050c24;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px}
+.zoom{position:absolute;top:10px;right:10px;background:rgba(11,24,64,.7);border-radius:8px;padding:2px 8px;font-size:.9rem}
+.th{display:flex;gap:6px;padding:8px 16px 0}
+.th button{width:54px;height:54px;padding:0;border:2px solid #2c4690;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.7}
+.th button.on{border-color:var(--gold);opacity:1}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:1.2rem}.tag{color:var(--gold);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--card);border:1px solid #3b55a3;border-radius:999px;padding:3px 10px;font-size:.85rem}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:auto}
+.old{text-decoration:line-through;color:var(--muted)}.new{font-size:2rem;font-weight:800;color:var(--gold)}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 1.05rem "Nunito",sans-serif;color:#fff;background:var(--red);
+  padding:13px 22px;border-radius:12px;box-shadow:0 4px 0 var(--red2);text-align:center}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.btn:focus-visible,input:focus-visible,.ph:focus-visible,.th button:focus-visible,.cartbtn:focus-visible,.lb button:focus-visible,.dr button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+details{background:var(--deep);border:1px solid #2c4690;border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;color:var(--gold)}details p{margin:8px 0 0;color:var(--muted)}
+.bk{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:35}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:40;background:var(--night);border-left:2px solid var(--gold);
+  display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto;transform:translateX(0);transition:transform .25s}
+.dr[hidden],.bk[hidden],.lb[hidden]{display:none}
+.drh{display:flex;justify-content:space-between;align-items:center}
+.drh b{font-family:"Philosopher",Georgia,serif;font-size:1.5rem;color:var(--gold)}
+.x{background:none;border:0;color:var(--text);font-size:2rem;line-height:1;cursor:pointer;padding:4px 10px}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2c4690}
+.row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.row small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #3b55a3;background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer}
+.rm{background:none;border:0;color:#ff8a94;cursor:pointer;font-size:.85rem;text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.25rem;color:var(--gold);margin:14px 0}
+label.f{display:block;margin-bottom:12px;font-weight:600}
+input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #3b55a3;background:#0d1c4a;color:var(--text);font:inherit}
+.dr .btn{width:100%}
+.note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:10px}
+#msg{text-align:center;font-weight:800;margin-top:12px;min-height:1.4em}
+.ok{color:var(--ok)}.err{color:#ff8a94}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,7,22,.96);display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.lb button{position:absolute;background:rgba(23,48,107,.8);border:0;color:#fff;border-radius:50%;width:46px;height:46px;font-size:1.8rem;line-height:1;cursor:pointer}
+#lbx{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
+#lbp{left:10px;top:50%;transform:translateY(-50%)}#lbn{right:10px;top:50%;transform:translateY(-50%)}
+#lbc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--card);border:2px solid var(--gold);
+  color:var(--text);padding:10px 18px;border-radius:12px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 18px 40px}
+footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="fx" id="treats" aria-hidden="true"></div>
+<div class="fx" id="snow" aria-hidden="true"></div>
+<div class="top">🎄 Новорічні гірлянди: оплата при отриманні 🎁</div>
+<header class="hd"><div class="in">
+  <span class="logo">🎄 Гірлянди</span>
+  <a href="#shop">Товари</a><a href="#info">Доставка</a>
+  <button class="cartbtn" id="cartbtn" type="button" aria-label="Відкрити кошик">🛒 Кошик<span class="cnt" id="cnt" data-n="0"></span></button>
+</div></header>
+<main>
+<section class="wrap" id="shop">
+  <h1>Гірлянди до Нового року</h1>
+  <p class="sub">Тепле світло для вашого дому. Додайте кілька товарів у кошик і оформіть одне замовлення.</p>
+</section>
+<section class="wrap"><div class="grid" id="grid"></div></section>
+<section class="wrap" id="info">
+  <h2>Доставка та оплата</h2>
+  <details open><summary>Як оплатити?</summary><p>Передоплати немає. Оплата при отриманні на відділенні Нової пошти або Укрпошти.</p></details>
+  <details><summary>Як доставляєте?</summary><p>Нова пошта та Укрпошта по всій Україні. Терміни уточнимо при підтвердженні замовлення.</p></details>
+  <details><summary>Як оформити замовлення?</summary><p>Додайте товари в кошик, натисніть «Кошик», вкажіть ім’я, телефон і відділення. Ми зателефонуємо для підтвердження.</p></details>
+</section>
+</main>
+<footer>
+  Доставка по Україні Новою поштою та Укрпоштою.<br>
+  <a href="https://t.me/yesyesyesnonono1" target="_blank" rel="noopener">Зв’язатися з продавцем у Telegram</a>
+</footer>
+
+<div class="bk" id="bk" hidden></div>
+<aside class="dr" id="dr" hidden role="dialog" aria-modal="true" aria-label="Кошик">
+  <div class="drh"><b>Ваш кошик</b><button class="x" id="drx" type="button" aria-label="Закрити кошик">×</button></div>
+  <div id="list"></div>
+  <div id="empty" class="empty">Кошик порожній. Додайте гірлянду з каталогу.</div>
+  <form id="f" novalidate>
+    <div class="total"><span>Разом:</span><span id="sum"></span></div>
+    <label class="f">Ваше ім’я<input type="text" name="name" autocomplete="name" required></label>
+    <label class="f">Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+380…" required></label>
+    <label class="f">Місто та відділення Нової пошти (або Укрпошти)<input type="text" name="address" autocomplete="street-address" required></label>
+    <button class="btn" type="submit" id="send">Замовити з оплатою при отриманні</button>
+    <p class="note">Ми зателефонуємо для підтвердження, передоплата не потрібна.</p>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+</aside>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <button id="lbx" type="button" aria-label="Закрити">×</button>
+  <button id="lbp" type="button" aria-label="Попереднє фото">‹</button>
+  <img id="lbi" alt="">
+  <button id="lbn" type="button" aria-label="Наступне фото">›</button>
+  <div id="lbc"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BOT_TOKEN = "9078225342:AAFOGS90j1SxkuutL-tPOufGLfzfUuUviQQ";
+const CHAT_ID = "578471654";
+
+// ТОВАРИ: щоб додати гірлянду, скопіюйте один блок {…} і змініть дані. Фото кладіть у цю ж папку.
+var PRODUCTS = [
+  {id:"g5", name:"LED-гірлянда 5 м", tag:"Тепле світло для затишку",
+   chips:["5 м · 300 LED","Батарейка + USB","Гнучка ліска"],
+   price:185, old:330, photos:["gir2.jpg","gir3.jpg","gir1.jpg"]},
+  {id:"g10", name:"Гірлянда Light Belt 10 м", tag:"Така була в кожному домі 🎄",
+   chips:["10 м · 100 LED","Від розетки 220 V","Для ялинки і кімнати"],
+   price:190, old:350, photos:["gir4.jpg","gir5.jpg","gir6.jpg"]},
+  {id:"g300", name:"Гірлянда 300 LED, IP44", tag:"Яскраве світло на всю ялинку",
+   chips:["300 LED · крок 10 см","Захист IP44","Режим блимання"],
+   price:240, old:400, photos:["gir7.jpg","gir8.jpg","gir9.jpg"]}
+];
+
+function escapeHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function $(id){return document.getElementById(id);}
+function byId(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}
+
+function rain(id,symbol,count){
+  var box=$(id);
+  for(var i=0;i<count;i++){
+    var e=document.createElement("i");e.textContent=symbol;
+    e.style.left=Math.random()*100+"%";e.style.fontSize=(10+Math.random()*16)+"px";
+    e.style.animationDuration=(9+Math.random()*12)+"s";e.style.animationDelay=(-Math.random()*20)+"s";
+    box.appendChild(e);
+  }
+}
+rain("treats","🍊",8);rain("snow","❄",32);
+
+// Кошик (зберігається в браузері)
+var cart={};
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}")||{};}catch(e){cart={};}
+Object.keys(cart).forEach(function(k){if(!byId(k)||!(cart[k]>0))delete cart[k];});
+function save(){try{localStorage.setItem("cart",JSON.stringify(cart));}catch(e){}}
+
+var toastT;
+function toast(t){var n=$("toast");n.textContent=t;n.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){n.classList.remove("on");},1800);}
+
+function setQty(id,n){
+  if(n<=0)delete cart[id];else cart[id]=Math.min(n,10);
+  save();renderCart();
+}
+function addToCart(id){setQty(id,(cart[id]||0)+1);toast("Додано в кошик 🛒");}
+
+function renderCart(){
+  var ids=Object.keys(cart),list=$("list"),count=0,sum=0;
+  list.textContent="";
+  ids.forEach(function(id){
+    var p=byId(id),q=cart[id];count+=q;sum+=p.price*q;
+    var row=el("div","row"),img=el("img");img.src=p.photos[0];img.alt="";
+    var mid=el("div");mid.appendChild(el("b",null,p.name));mid.appendChild(el("small",null,p.price+" грн за шт."));
+    var qty=el("div","qty"),m=el("button",null,"−"),pl=el("button",null,"+");
+    m.type=pl.type="button";m.setAttribute("aria-label","Менше");pl.setAttribute("aria-label","Більше");
+    m.onclick=function(){setQty(id,q-1);};pl.onclick=function(){setQty(id,q+1);};
+    qty.appendChild(m);qty.appendChild(el("span",null,String(q)));qty.appendChild(pl);mid.appendChild(qty);
+    var end=el("div");end.style.textAlign="right";end.appendChild(el("b",null,(p.price*q)+" грн"));
+    var rm=el("button","rm","Видалити");rm.type="button";rm.onclick=function(){setQty(id,0);};
+    end.appendChild(el("br"));end.appendChild(rm);
+    row.appendChild(img);row.appendChild(mid);row.appendChild(end);list.appendChild(row);
+  });
+  $("cnt").textContent=count||"";$("cnt").dataset.n=count;
+  $("sum").textContent=sum+" грн";
+  $("empty").hidden=count>0;$("f").hidden=count===0;
+}
+
+// Каталог
+var grid=$("grid");
+PRODUCTS.forEach(function(p){
+  var card=el("article","item"),ph=el("button","ph");ph.type="button";ph.setAttribute("aria-label","Відкрити фото на весь екран");
+  var img=el("img");img.src=p.photos[0];img.alt=p.name;ph.appendChild(img);
+  ph.appendChild(el("span","badge","−"+Math.round((p.old-p.price)/p.old*100)+"%"));
+  ph.appendChild(el("span","zoom","🔍"));
+  var cur=0,th=el("div","th");
+  p.photos.forEach(function(src,k){
+    var b=el("button",k===0?"on":"");b.type="button";b.setAttribute("aria-label","Фото "+(k+1));
+    var t=el("img");t.src=src;t.alt="";b.appendChild(t);
+    b.onclick=function(){cur=k;img.src=src;[].forEach.call(th.children,function(x,j){x.classList.toggle("on",j===k);});};
+    th.appendChild(b);
+  });
+  ph.onclick=function(){openLB(p,cur);};
+  var body=el("div","body");
+  body.appendChild(el("h3",null,p.name));body.appendChild(el("div","tag",p.tag));
+  var chips=el("div","chips");p.chips.forEach(function(c){chips.appendChild(el("span",null,c));});body.appendChild(chips);
+  var pr=el("div","price");pr.appendChild(el("span","old",p.old+" грн"));pr.appendChild(el("span","new",p.price+" грн"));body.appendChild(pr);
+  var b=el("button","btn","До кошика");b.type="button";b.onclick=function(){addToCart(p.id);};
+  body.appendChild(b);
+  card.appendChild(ph);card.appendChild(th);card.appendChild(body);grid.appendChild(card);
+});
+
+// Кошик: відкрити/закрити
+var lastFocus;
+function openCart(){lastFocus=document.activeElement;$("bk").hidden=false;$("dr").hidden=false;document.body.classList.add("lock");$("drx").focus();}
+function closeCart(){$("bk").hidden=true;$("dr").hidden=true;document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
+$("cartbtn").onclick=openCart;$("drx").onclick=closeCart;$("bk").onclick=closeCart;
+
+// Перегляд фото на весь екран
+var lbP=null,lbI=0;
+function lbShow(n){lbI=(n+lbP.photos.length)%lbP.photos.length;$("lbi").src=lbP.photos[lbI];$("lbi").alt=lbP.name;$("lbc").textContent=lbP.name+" · "+(lbI+1)+" / "+lbP.photos.length;}
+function openLB(p,i){lastFocus=document.activeElement;lbP=p;$("lb").hidden=false;document.body.classList.add("lock");
+  var many=p.photos.length>1;$("lbp").hidden=$("lbn").hidden=!many;lbShow(i);$("lbx").focus();}
+function closeLB(){$("lb").hidden=true;if($("dr").hidden)document.body.classList.remove("lock");if(lastFocus)lastFocus.focus();}
+$("lbx").onclick=closeLB;$("lbp").onclick=function(){lbShow(lbI-1);};$("lbn").onclick=function(){lbShow(lbI+1);};
+$("lb").onclick=function(e){if(e.target===$("lb"))closeLB();};
+var x0=null;
+$("lbi").addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+$("lbi").addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+  if(Math.abs(dx)>40&&lbP.photos.length>1)lbShow(lbI+(dx<0?1:-1));x0=null;});
+document.addEventListener("keydown",function(e){
+  if(!$("lb").hidden){if(e.key==="Escape")closeLB();else if(e.key==="ArrowLeft")lbShow(lbI-1);else if(e.key==="ArrowRight")lbShow(lbI+1);}
+  else if(!$("dr").hidden&&e.key==="Escape")closeCart();
+});
+
+// Відправка замовлення в Telegram
+var form=$("f"),msg=$("msg"),sendBtn=$("send");
+form.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=form.name.value.trim(),phone=form.phone.value.trim(),address=form.address.value.trim(),ids=Object.keys(cart);
+  if(!ids.length)return;
+  if(!name||phone.replace(/\D/g,"").length<10||!address){msg.className="err";msg.textContent="Заповніть ім’я, телефон і адресу доставки.";return;}
+  if(BOT_TOKEN.indexOf("ВСТАВТЕ")===0){msg.className="err";msg.textContent="У файлі не вказано токен бота.";return;}
+  var total=0,lines=ids.map(function(id){var p=byId(id),q=cart[id];total+=p.price*q;return "• "+escapeHtml(p.name)+" × "+q+" = "+(p.price*q)+" грн";});
+  var text="🛒 <b>Нова заявка: гірлянди</b>\n"+lines.join("\n")+"\n<b>Разом: "+total+" грн</b>\n\n"+
+    "Ім’я: "+escapeHtml(name)+"\nТелефон: "+escapeHtml(phone)+"\nАдреса: "+escapeHtml(address);
+  sendBtn.disabled=true;msg.className="";msg.textContent="Надсилаємо…";
+  try{
+    var r=await fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:CHAT_ID,text:text,parse_mode:"HTML"})});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    form.reset();cart={};save();renderCart();
+    msg.className="ok";msg.textContent="Дякуємо! Замовлення прийнято, скоро зателефонуємо.";
+  }catch(err){msg.className="err";msg.textContent="Не вдалося надіслати замовлення. Спробуйте ще раз.";}
+  sendBtn.disabled=false;
+});
+renderCart();
+</script>
+</body>
+</html>
