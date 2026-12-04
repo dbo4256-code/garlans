@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Новорічні гірлянди — тепле світло для вашого дому</title>
 <meta name="description" content="Гірлянди до Нового року. Оплата при отриманні, доставка Новою поштою та Укрпоштою.">
+<meta name="theme-color" content="#0b1840">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎄%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Новорічні гірлянди — тепле світло для вашого дому">
+<meta property="og:description" content="Гірлянди від 185 грн. Оплата при отриманні, без передоплати.">
+<meta property="og:image" content="https://dbo4256-code.github.io/garlans/gir2.jpg">
+<meta property="og:url" content="https://dbo4256-code.github.io/garlans/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Nunito:wght@400;600;800&display=swap">
 <style>
@@ -49,6 +57,13 @@ main,footer{position:relative;z-index:1}
 .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .body h3{margin:0;font-size:1.2rem}.tag{color:var(--gold);font-weight:800}
 .note2{color:var(--muted);font-size:.85rem}
+.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why div{background:var(--deep);border:1px solid #2c4690;border-radius:14px;padding:16px}
+.why b{display:block;color:var(--gold);margin-bottom:4px}
+fieldset.opt{border:1px solid #3b55a3;border-radius:10px;padding:8px 12px;margin:0 0 12px;min-width:0}
+fieldset.opt legend{padding:0 6px;font-weight:600}
+.rd{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:600;cursor:pointer}
+.rd input{width:20px;height:20px;margin:2px 0 0;padding:0;flex:0 0 auto;accent-color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:var(--card);border:1px solid #3b55a3;border-radius:999px;padding:3px 10px;font-size:.85rem}
 .price{display:flex;align-items:baseline;gap:10px;margin-top:auto}
@@ -108,11 +123,20 @@ footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;
   <p class="sub">Тепле світло для вашого дому. Додайте кілька товарів у кошик і оформіть одне замовлення.</p>
 </section>
 <section class="wrap"><div class="grid" id="grid"></div></section>
+<section class="wrap" id="why">
+  <h2>Чому в нас зручніше, ніж у магазинах</h2>
+  <div class="why">
+    <div><b>Без передоплати</b>Платите при отриманні на відділенні, а не наперед.</div>
+    <div><b>Напряму з продавцем</b>Питання по товару? Пишіть у Telegram, відповімо особисто.</div>
+    <div><b>Дзвінок за бажанням</b>Самі обираєте: передзвонити для підтвердження чи не турбувати.</div>
+    <div><b>Не треба їхати по магазинах</b>Обирайте вдома з каталогу, гірлянда приїде на ваше відділення.</div>
+  </div>
+</section>
 <section class="wrap" id="info">
   <h2>Доставка та оплата</h2>
   <details open><summary>Як оплатити?</summary><p>Передоплати немає. Оплата при отриманні на відділенні Нової пошти або Укрпошти.</p></details>
   <details><summary>Як доставляєте?</summary><p>Нова пошта та Укрпошта по всій Україні. Терміни уточнимо при підтвердженні замовлення.</p></details>
-  <details><summary>Як оформити замовлення?</summary><p>Додайте товари в кошик, натисніть «Кошик», вкажіть ім’я, телефон і відділення. Ми зателефонуємо для підтвердження.</p></details>
+  <details><summary>Як оформити замовлення?</summary><p>Додайте товари в кошик, натисніть «Кошик», вкажіть ім’я, телефон і відділення. Якщо обрали підтвердження, ми зателефонуємо.</p></details>
 </section>
 </main>
 <footer>
@@ -128,10 +152,14 @@ footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;
   <form id="f" novalidate>
     <div class="total"><span>Разом:</span><span id="sum"></span></div>
     <label class="f">Ваше ім’я<input type="text" name="name" autocomplete="name" required></label>
-    <label class="f">Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+380…" required></label>
+    <label class="f">Телефон (потрібен для доставки)<input type="tel" name="phone" autocomplete="tel" placeholder="+380…" required></label>
     <label class="f">Місто та відділення Нової пошти (або Укрпошти)<input type="text" name="address" autocomplete="street-address" required></label>
+    <fieldset class="opt"><legend>Підтвердження замовлення</legend>
+      <label class="rd"><input type="radio" name="call" value="Передзвонити для підтвердження" checked>Передзвоніть мені для підтвердження</label>
+      <label class="rd"><input type="radio" name="call" value="Не телефонувати — підтверджую замовлення тут">Не телефонуйте, замовлення підтверджую тут</label>
+    </fieldset>
     <button class="btn" type="submit" id="send">Замовити з оплатою при отриманні</button>
-    <p class="note">Ми зателефонуємо для підтвердження, передоплата не потрібна.</p>
+    <p class="note">Передоплата не потрібна: оплата при отриманні.</p>
   </form>
   <div id="msg" role="status" aria-live="polite"></div>
 </aside>
@@ -148,6 +176,14 @@ footer a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;
 <script>
 const BOT_TOKEN = "9078225342:AAFOGS90j1SxkuutL-tPOufGLfzfUuUviQQ";
 const CHAT_ID = "578471654";
+const GA_ID = ""; // Вставте ідентифікатор Google Analytics (G-XXXXXXXXXX), щоб увімкнути лічильник відвідувань
+
+// Джерело переходу: посилання виду ...?src=chat1 (запам'ятовується на час візиту)
+var SRC="";
+try{var q=new URLSearchParams(location.search).get("src");if(q)sessionStorage.setItem("src",q.slice(0,40));SRC=sessionStorage.getItem("src")||"";}catch(e){}
+if(GA_ID){var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);document.head.appendChild(gs);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",GA_ID);}
+function track(n,p){if(window.gtag){try{gtag("event",n,p||{});}catch(e){}}}
 
 // ТОВАРИ: щоб додати гірлянду, скопіюйте один блок {…} і змініть дані. Фото кладіть у цю ж папку.
 var PRODUCTS = [
@@ -203,7 +239,7 @@ function setQty(id,n){
   if(n<=0)delete cart[id];else cart[id]=Math.min(n,10);
   save();renderCart();
 }
-function addToCart(id){setQty(id,(cart[id]||0)+1);toast("Додано в кошик 🛒");}
+function addToCart(id){setQty(id,(cart[id]||0)+1);toast("Додано в кошик 🛒");track("add_to_cart",{item_id:id});}
 
 function renderCart(){
   var ids=Object.keys(cart),list=$("list"),count=0,sum=0;
@@ -284,14 +320,15 @@ form.addEventListener("submit",async function(e){
   if(BOT_TOKEN.indexOf("ВСТАВТЕ")===0){msg.className="err";msg.textContent="У файлі не вказано токен бота.";return;}
   var total=0,lines=ids.map(function(id){var p=byId(id),q=cart[id];total+=p.price*q;return "• "+escapeHtml(p.name)+" × "+q+" = "+(p.price*q)+" грн";});
   var text="🛒 <b>Нова заявка: гірлянди</b>\n"+lines.join("\n")+"\n<b>Разом: "+total+" грн</b>\n\n"+
-    "Ім’я: "+escapeHtml(name)+"\nТелефон: "+escapeHtml(phone)+"\nАдреса: "+escapeHtml(address);
+    "Ім’я: "+escapeHtml(name)+"\nТелефон: "+escapeHtml(phone)+"\nАдреса: "+escapeHtml(address)+"\nПідтвердження: "+escapeHtml(form.elements.call.value)+"\nДжерело: "+escapeHtml(SRC||"пряме");
   sendBtn.disabled=true;msg.className="";msg.textContent="Надсилаємо…";
   try{
     var r=await fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({chat_id:CHAT_ID,text:text,parse_mode:"HTML"})});
     if(!r.ok)throw new Error("HTTP "+r.status);
-    form.reset();cart={};save();renderCart();
-    msg.className="ok";msg.textContent="Дякуємо! Замовлення прийнято, скоро зателефонуємо.";
+    var wantCall=form.elements.call.value.indexOf("Передзвонити")===0;
+    form.reset();cart={};save();renderCart();track("order_sent",{value:total});
+    msg.className="ok";msg.textContent="Дякуємо! Замовлення прийнято."+(wantCall?" Скоро зателефонуємо для підтвердження.":" Дзвінок не потрібен, як ви й просили.");
   }catch(err){msg.className="err";msg.textContent="Не вдалося надіслати замовлення. Спробуйте ще раз.";}
   sendBtn.disabled=false;
 });
